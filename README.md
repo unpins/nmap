@@ -82,6 +82,9 @@ The [Releases](https://github.com/unpins/nmap/releases) page has standalone bina
   would send every reader of the report to a file it cannot open. For a styled
   report in a browser, pass `--webxml` (references nmap.org's copy) or
   `--stylesheet <path>` (your own).
+- **License:** nmap is under the
+  [Nmap Public Source License](https://nmap.org/npsl/) (NPSL 0.95), not the
+  GPL. Debian and Fedora do not consider it a free-software license.
 - **Not included:** `ndiff` and Zenmap, which are Python programs (nixpkgs
   leaves them out too).
 - **Windows** is not shipped: nmap's packet capture requires the

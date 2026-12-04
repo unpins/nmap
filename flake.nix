@@ -159,6 +159,9 @@
       inherit self;
       dnsFallback = true; # resolves hostnames; opt into the Android DNS fallback
       name = "nmap";
+      # Since 7.95 nmap is under the Nmap Public Source License, which its §2
+      # forbids calling GPL (nixpkgs' GPL-2.0-only is wrong). No SPDX id yet.
+      license = "LicenseRef-NPSL-0.95";
       # `--version` was a tautology: it never opens the data tree, so it stayed
       # green through the whole window in which the shipped binary had no NSE
       # at all. `--script-help` is the cheapest call that actually exercises
