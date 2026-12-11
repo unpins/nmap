@@ -85,6 +85,14 @@
             ./vfs-link-ncat-nping.patch
           ] ++ lib.optional (!isDarwin) ./vfs-link-external-liblua.patch;
 
+          # The external liblua is linked by path (depArchives). Its row only:
+          # liblua.a leaves out lua.c, the one user of readline.
+          passthru = (old.passthru or { }) // {
+            unpinComponents = lib.optional (!isDarwin)
+              (let l = pkgs.pkgsStatic.lua5_4; in
+                { inherit (l) pname version src; patches = l.patches or [ ]; license = l.meta.license; });
+          };
+
           postPatch = (old.postPatch or "") + ''
             echo "==> inject unpin-vfs core (vfs.c + miniz.c)"
             cp ${ulib.vfsCore}/*.c ${ulib.vfsCore}/*.h .
