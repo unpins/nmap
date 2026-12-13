@@ -90,7 +90,8 @@
           passthru = (old.passthru or { }) // {
             unpinComponents = lib.optional (!isDarwin)
               (let l = pkgs.pkgsStatic.lua5_4; in
-                { inherit (l) pname version src; patches = l.patches or [ ]; license = l.meta.license; });
+                { inherit (l) pname version src; patches = l.patches or [ ]; license = l.meta.license;
+                  linkedNames = [ "^[0-9a-z]{32}-${lib.escapeRegex l.name}$" ]; });
           };
 
           postPatch = (old.postPatch or "") + ''
